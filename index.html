@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unix Utilities</title>
+    <meta name="description" content="A modern toolkit for Unix utilities including Cron Generator, Permission Calculator, and Timestamp Converter.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i data-lucide="terminal" class="logo-icon"></i>
+                <h1>UnixUtils</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-target="cron-tab">
+                    <i data-lucide="clock"></i> Cron Generator
+                </button>
+                <button class="nav-btn" data-target="permissions-tab">
+                    <i data-lucide="shield"></i> Permissions
+                </button>
+                <button class="nav-btn" data-target="timestamp-tab">
+                    <i data-lucide="calendar"></i> Timestamp
+                </button>
+                <button class="nav-btn" data-target="sandbox-tab">
+                    <i data-lucide="terminal"></i> Terminal Sandbox
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <!-- Cron Generator Tab -->
+            <section id="cron-tab" class="tab-pane active">
+                <header class="tab-header">
+                    <h2>Cron Expression Generator</h2>
+                    <p>Easily generate and parse cron schedule expressions.</p>
+                </header>
+                <div class="card cron-builder">
+                    <div class="cron-display">
+                        <div class="cron-expression" id="cron-output">* * * * *</div>
+                        <div class="cron-human-readable" id="cron-description">Every minute</div>
+                    </div>
+
+                    <!-- Next Execution Runs -->
+                    <div class="cron-next-runs">
+                        <span class="next-runs-label">🟢 Next 5 Execution Runs:</span>
+                        <ul class="next-runs-list" id="cron-next-runs-list">
+                            <li>-</li>
+                            <li>-</li>
+                            <li>-</li>
+                            <li>-</li>
+                            <li>-</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="cron-controls">
+                        <div class="control-group">
+                            <label>Minute</label>
+                            <input type="text" id="cron-min" value="*" class="mono-input">
+                        </div>
+                        <div class="control-group">
+                            <label>Hour</label>
+                            <input type="text" id="cron-hour" value="*" class="mono-input">
+                        </div>
+                        <div class="control-group">
+                            <label>Day of Month</label>
+                            <input type="text" id="cron-dom" value="*" class="mono-input">
+                        </div>
+                        <div class="control-group">
+                            <label>Month</label>
+                            <input type="text" id="cron-mon" value="*" class="mono-input">
+                        </div>
+                        <div class="control-group">
+                            <label>Day of Week</label>
+                            <input type="text" id="cron-dow" value="*" class="mono-input">
+                        </div>
+                    </div>
+
+                    <div class="cron-visual-builder">
+                        <h4>Visual Builders</h4>
+                        <div class="builder-row">
+                            <div class="builder-item">
+                                <label>Minute Helper</label>
+                                <select id="helper-min" class="builder-select">
+                                    <option value="*">Every Minute (*)</option>
+                                    <option value="0">At Minute 0 (Hourly) (0)</option>
+                                    <option value="*/5">Every 5 Minutes (*/5)</option>
+                                    <option value="*/15">Every 15 Minutes (*/15)</option>
+                                    <option value="*/30">Every 30 Minutes (*/30)</option>
+                                </select>
+                            </div>
+                            <div class="builder-item">
+                                <label>Hour Helper</label>
+                                <select id="helper-hour" class="builder-select">
+                                    <option value="*">Every Hour (*)</option>
+                                    <option value="0">At Midnight (00:00) (0)</option>
+                                    <option value="12">At Noon (12:00) (12)</option>
+                                    <option value="*/2">Every 2 Hours (*/2)</option>
+                                    <option value="*/6">Every 6 Hours (*/6)</option>
+                                    <option value="9-17">Working Hours (9-17)</option>
+                                </select>
+                            </div>
+                            <div class="builder-item">
+                                <label>Day of Week Helper</label>
+                                <select id="helper-dow" class="builder-select">
+                                    <option value="*">Every Day (*)</option>
+                                    <option value="1-5">Weekdays (Mon-Fri) (1-5)</option>
+                                    <option value="0,6">Weekends (Sat-Sun) (0,6)</option>
+                                    <option value="0">Sunday (0)</option>
+                                    <option value="1">Monday (1)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cron-presets">
+                        <h4>Minutes & Hours</h4>
+                        <div class="preset-badges" style="margin-bottom: 1rem;">
+                            <button class="badge" data-cron="* * * * *">Every minute</button>
+                            <button class="badge" data-cron="*/2 * * * *">Every 2 minutes</button>
+                            <button class="badge" data-cron="*/5 * * * *">Every 5 minutes</button>
+                            <button class="badge" data-cron="*/15 * * * *">Every 15 minutes</button>
+                            <button class="badge" data-cron="*/30 * * * *">Every 30 minutes</button>
+                            <button class="badge" data-cron="0 * * * *">Hourly</button>
+                            <button class="badge" data-cron="0 */2 * * *">Every 2 hours</button>
+                            <button class="badge" data-cron="0 */6 * * *">Every 6 hours</button>
+                            <button class="badge" data-cron="0 */12 * * *">Every 12 hours</button>
+                        </div>
+                        
+                        <h4>Daily & Weekly</h4>
+                        <div class="preset-badges" style="margin-bottom: 1rem;">
+                            <button class="badge" data-cron="0 0,12 * * *">Twice a day</button>
+                            <button class="badge" data-cron="0 0 * * *">Daily (Midnight)</button>
+                            <button class="badge" data-cron="0 1 * * *">Daily at 1 AM</button>
+                            <button class="badge" data-cron="0 9-17 * * *">Working hours</button>
+                            <button class="badge" data-cron="0 0 * * 1-5">Every weekday</button>
+                            <button class="badge" data-cron="0 0 * * 0,6">Every weekend</button>
+                            <button class="badge" data-cron="0 0 * * 0">Weekly (Sunday)</button>
+                            <button class="badge" data-cron="0 0 * * 1">Weekly (Monday)</button>
+                        </div>
+
+                        <h4>Monthly & Yearly</h4>
+                        <div class="preset-badges">
+                            <button class="badge" data-cron="0 0 1 * *">Monthly</button>
+                            <button class="badge" data-cron="0 0 1,15 * *">Bi-monthly</button>
+                            <button class="badge" data-cron="0 0 1 */3 *">Quarterly</button>
+                            <button class="badge" data-cron="0 0 1 */6 *">Half-yearly</button>
+                            <button class="badge" data-cron="0 0 1 1 *">Yearly</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Permissions Calculator Tab -->
+            <section id="permissions-tab" class="tab-pane">
+                <header class="tab-header">
+                    <h2>Permission Calculator</h2>
+                    <p>Calculate octal and symbolic file permissions (chmod).</p>
+                </header>
+                
+                <div class="card permissions-calculator">
+                    <div class="perm-display">
+                        <div class="perm-octal" id="perm-octal-output">0644</div>
+                        <div class="perm-symbolic" id="perm-symbolic-output">-rw-r--r--</div>
+                        <button id="copy-chmod" class="btn-primary">
+                            <i data-lucide="copy"></i> Copy Command
+                        </button>
+                    </div>
+
+                    <div class="perm-inputs-row">
+                        <div class="input-group">
+                            <label>Octal Input (3 digits)</label>
+                            <input type="text" id="perm-octal-input" class="mono-input" placeholder="e.g., 755" maxlength="3">
+                        </div>
+                        <div class="input-group">
+                            <label>Symbolic Input (9 chars)</label>
+                            <input type="text" id="perm-symbolic-input" class="mono-input" placeholder="e.g., rwxr-xr-x" maxlength="9">
+                        </div>
+                    </div>
+
+                    <div class="perm-grid">
+                        <!-- Owner -->
+                        <div class="perm-column">
+                            <h3>Owner</h3>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="perm-u-r" checked>
+                                <span class="checkmark"></span>
+                                Read (4)
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="perm-u-w" checked>
+                                <span class="checkmark"></span>
+                                Write (2)
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="perm-u-x">
+                                <span class="checkmark"></span>
+                                Execute (1)
+                            </label>
+                        </div>
+
+                        <!-- Group -->
+                        <div class="perm-column">
+                            <h3>Group</h3>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="perm-g-r" checked>
+                                <span class="checkmark"></span>
+                                Read (4)
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="perm-g-w">
+                                <span class="checkmark"></span>
+                                Write (2)
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="perm-g-x">
+                                <span class="checkmark"></span>
+                                Execute (1)
+                            </label>
+                        </div>
+
+                        <!-- Public -->
+                        <div class="perm-column">
+                            <h3>Public</h3>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="perm-o-r" checked>
+                                <span class="checkmark"></span>
+                                Read (4)
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="perm-o-w">
+                                <span class="checkmark"></span>
+                                Write (2)
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="perm-o-x">
+                                <span class="checkmark"></span>
+                                Execute (1)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="chmod-command-helper">
+                        <span class="cmd-label">Unix Command:</span>
+                        <code class="cmd-code" id="chmod-compiled-command">chmod 0644 file.txt</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timestamp Converter Tab -->
+            <section id="timestamp-tab" class="tab-pane">
+                <header class="tab-header">
+                    <h2>Timestamp Converter</h2>
+                    <p>Convert between Unix timestamps and human-readable dates.</p>
+                </header>
+                
+                <div class="card timestamp-converter">
+                    <div class="live-epoch-bar">
+                        <span class="live-epoch-label">🟢 CURRENT UNIX EPOCH:</span>
+                        <span class="live-epoch-value" id="live-epoch-clock">-</span>
+                    </div>
+
+                    <div class="ts-section">
+                        <div class="input-group">
+                            <label>Unix Timestamp (Seconds or Milliseconds)</label>
+                            <div class="input-row">
+                                <input type="number" id="ts-input" class="mono-input" placeholder="e.g. 1716041600">
+                                <button id="btn-now" class="btn-secondary">Now</button>
+                            </div>
+                        </div>
+                        
+                        <div class="ts-results">
+                            <div class="result-row">
+                                <span class="result-label">Local Time:</span>
+                                <span class="result-value" id="ts-local-out">-</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">UTC Time:</span>
+                                <span class="result-value" id="ts-utc-out">-</span>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">ISO 8601:</span>
+                                <span class="result-value mono" id="ts-iso-out">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Comparative Timezones Grid -->
+                        <div class="timezone-comparative">
+                            <h4 class="tz-grid-title">Comparative Timezones</h4>
+                            <div class="tz-grid">
+                                <div class="tz-card">
+                                    <span class="tz-name">Eastern Time (EST/EDT)</span>
+                                    <span class="tz-val" id="tz-est-out">-</span>
+                                </div>
+                                <div class="tz-card">
+                                    <span class="tz-name">Pacific Time (PST/PDT)</span>
+                                    <span class="tz-val" id="tz-pst-out">-</span>
+                                </div>
+                                <div class="tz-card">
+                                    <span class="tz-name">Greenwich Mean Time (GMT)</span>
+                                    <span class="tz-val" id="tz-gmt-out">-</span>
+                                </div>
+                                <div class="tz-card">
+                                    <span class="tz-name">Japan Standard Time (JST)</span>
+                                    <span class="tz-val" id="tz-jst-out">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="ts-section">
+                        <div class="input-group">
+                            <label>Human Readable Date & Time (Local)</label>
+                            <input type="datetime-local" id="datetime-input">
+                        </div>
+                        
+                        <div class="ts-results">
+                            <div class="result-row">
+                                <span class="result-label">Unix Timestamp (sec):</span>
+                                <span class="result-value mono" id="date-sec-out">-</span>
+                                <i data-lucide="copy" class="copy-icon" data-copy-target="date-sec-out"></i>
+                            </div>
+                            <div class="result-row">
+                                <span class="result-label">Unix Timestamp (ms):</span>
+                                <span class="result-value mono" id="date-ms-out">-</span>
+                                <i data-lucide="copy" class="copy-icon" data-copy-target="date-ms-out"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Terminal Sandbox Tab -->
+            <section id="sandbox-tab" class="tab-pane">
+                <header class="tab-header">
+                    <div class="tab-header-left">
+                        <h2>Terminal Sandbox</h2>
+                        <p>Practice Unix commands safely in a fully simulated virtual environment.</p>
+                    </div>
+                    <button id="open-cheatsheet" class="cheat-btn">
+                        <i data-lucide="book-open"></i> View Cheat Sheet
+                    </button>
+                </header>
+                <div class="sandbox-layout">
+                    <div class="card sandbox-card">
+                        <div class="terminal-container" id="terminal-container">
+                            <div class="terminal-header">
+                                <span class="terminal-dot close"></span>
+                                <span class="terminal-dot minimize"></span>
+                                <span class="terminal-dot maximize"></span>
+                                <span class="terminal-title" id="terminal-title">user@unix-sandbox: ~</span>
+                            </div>
+                            <div class="terminal-body" id="terminal-body">
+                                <div class="terminal-line system-line">Welcome to the Simulated Unix Terminal Sandbox!</div>
+                                <div class="terminal-line system-line">Type 'help' to see the list of available commands. Press 'TAB' for autocompletion.</div>
+                                <div class="terminal-output" id="terminal-output"></div>
+                                <div class="terminal-input-line">
+                                    <span class="terminal-prompt" id="terminal-prompt-prefix">user@unix-sandbox:~$ </span>
+                                    <input type="text" id="terminal-input" autocomplete="off" spellcheck="false">
+                                </div>
+                            </div>
+
+                            <!-- Simulated Nano Editor -->
+                            <div class="nano-body" id="nano-body" style="display: none;">
+                                <div class="nano-header">UW PICO 5.09 ------ <span id="nano-filename">file.txt</span></div>
+                                <textarea id="nano-textarea" spellcheck="false" autocomplete="off"></textarea>
+                                <div class="nano-bar">
+                                    <div class="nano-shortcut"><span>^X</span> Save & Exit</div>
+                                    <div class="nano-shortcut"><span>^C</span> Discard & Exit</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card commands-list-card">
+                        <h3>Supported Commands</h3>
+                        <p>Practice these commands inside the sandbox:</p>
+                        <div class="commands-grid">
+                            <div class="cmd-item"><strong>pwd</strong>: Print working directory</div>
+                            <div class="cmd-item"><strong>ls</strong>: List files (supports -la, -ltr)</div>
+                            <div class="cmd-item"><strong>cd</strong>: Change directory</div>
+                            <div class="cmd-item"><strong>mkdir</strong>: Create folder</div>
+                            <div class="cmd-item"><strong>rmdir</strong>: Remove empty folder</div>
+                            <div class="cmd-item"><strong>touch</strong>: Create empty file</div>
+                            <div class="cmd-item"><strong>rm</strong>: Delete file/folder (-r)</div>
+                            <div class="cmd-item"><strong>cat</strong>: View file content</div>
+                            <div class="cmd-item"><strong>cp</strong>: Copy file/folder (-r)</div>
+                            <div class="cmd-item"><strong>mv</strong>: Move/rename file/folder</div>
+                            <div class="cmd-item"><strong>echo</strong>: Print/redirect text (&gt;, &gt;&gt;)</div>
+                            <div class="cmd-item"><strong>whoami</strong>: Show active user</div>
+                            <div class="cmd-item"><strong>hostname</strong>: Show host name</div>
+                            <div class="cmd-item"><strong>uname</strong>: Show system details (-a)</div>
+                            <div class="cmd-item"><strong>date</strong>: Print current time</div>
+                            <div class="cmd-item"><strong>history</strong>: Show session history</div>
+                            <div class="cmd-item"><strong>help</strong>: Show command list</div>
+                            <div class="cmd-item"><strong>clear</strong>: Clear screen</div>
+                            <div class="cmd-item"><strong>man</strong>: Manual page (e.g. man cd)</div>
+                            <div class="cmd-item"><strong>fortune</strong>: Random quotes</div>
+                            <div class="cmd-item"><strong>cowsay</strong>: ASCII Cow speaks!</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Cheat Sheet Modal -->
+    <div id="cheatsheet-modal" class="modal-overlay">
+        <div class="modal-content card">
+            <div class="modal-header">
+                <h2>📖 Unix Command Cheat Sheet</h2>
+                <button id="close-cheatsheet" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cheat-section">
+                    <h4>📂 Directory Navigation</h4>
+                    <ul>
+                        <li><code class="success-line">pwd</code> - Print working directory</li>
+                        <li><code class="success-line">cd [path]</code> - Change directory</li>
+                        <li><code class="success-line">cd ..</code> - Move up one level</li>
+                        <li><code class="success-line">cd ~</code> - Go to home directory</li>
+                    </ul>
+                </div>
+                <div class="cheat-section">
+                    <h4>📝 File Operations</h4>
+                    <ul>
+                        <li><code class="success-line">ls</code> - List files</li>
+                        <li><code class="success-line">ls -la</code> - Show hidden files, details</li>
+                        <li><code class="success-line">ls -ltr</code> - Show oldest first details</li>
+                        <li><code class="success-line">touch [file]</code> - Create empty file</li>
+                        <li><code class="success-line">mkdir [dir]</code> - Create new folder</li>
+                        <li><code class="success-line">cat [file]</code> - Output file contents</li>
+                        <li><code class="success-line">rm [file]</code> - Delete file</li>
+                        <li><code class="success-line">rm -r [dir]</code> - Delete folder recursively</li>
+                        <li><code class="success-line">cp -r [src] [dest]</code> - Copy file/folder</li>
+                        <li><code class="success-line">mv [src] [dest]</code> - Move/rename file/folder</li>
+                    </ul>
+                </div>
+                <div class="cheat-section">
+                    <h4>🔄 Output Redirection</h4>
+                    <ul>
+                        <li><code class="success-line">cmd &gt; file</code> - Write output to file (overwrite)</li>
+                        <li><code class="success-line">cmd &gt;&gt; file</code> - Append output to file</li>
+                    </ul>
+                </div>
+                <div class="cheat-section">
+                    <h4>⌨️ Shell Shortcuts</h4>
+                    <ul>
+                        <li><code class="success-line">TAB</code> - Autocomplete folder/file names</li>
+                        <li><code class="success-line">Arrow Up / Down</code> - Recall past command history</li>
+                        <li><code class="success-line">clear</code> - Wipes the terminal screen</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/cronstrue@latest/dist/cronstrue.min.js"></script>
+    <script src="app.js"></script>
+    <script src="cron.js"></script>
+    <script src="permissions.js"></script>
+    <script src="timestamp.js"></script>
+    <script src="sandbox.js"></script>
+</body>
+</html>
