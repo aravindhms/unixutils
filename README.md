@@ -13,20 +13,28 @@ An isolated Unix command-line playground with zero system risk.
 * **Visual `nano` Editor**: A simulated vintage PICO 5.09-themed interactive terminal file editor (Save with `Ctrl+X`, Cancel with `Ctrl+C`).
 * **Shell Utilities**: Standard commands like `pwd`, `ls`, `cd`, `mkdir`, `rm`, `echo` (with `>` and `>>` output redirection), `grep` (with visual token highlighting), `wc`, `fortune`, and `cowsay`.
 
+![Terminal Sandbox](screenshots/terminal_sandbox.png)
+
 ### 2. 🔐 Bidirectional Permissions Calculator
 An absolute visual representation of Unix octal and symbolic permission modes.
 * **Bidirectional Interactive Binding**: State synchronization between interactive checkbox grids, octal numeric inputs (e.g., `755`), and symbolic strings (e.g., `rwxr-xr-x`).
 * **Chmod Command Helper**: Live copyable CLI code compilation (e.g., `chmod 0755 file.txt`) with an instant copy button.
+
+![Permissions Calculator](screenshots/permissions_calculator.png)
 
 ### 3. ⏰ Cron Expression Generator
 A visual scheduling helper and parser with dynamic execution date calculation.
 * **Visual Builder Helpers**: High-legibility dropdown selects and quick-preset badges to construct complex cron patterns.
 * **JS Execution Engine**: Resolves and lists the **next 5 execution dates** computed on-the-fly inside local JavaScript.
 
+![Cron Generator](screenshots/cron_generator.png)
+
 ### 4. 🧭 Comparative Epoch Clock
 A real-time ticker and comparative timezone conversion grid.
 * **Ticking Clock**: Real-time ticking global Unix Epoch clock header.
 * **Multi-Timezone Conversion Grid**: Live comparative conversion panel comparing Local Time, UTC, US Eastern (EST/EDT), US Pacific (PST/PDT), Japan Standard (JST), and Greenwich Mean Time (GMT).
+
+![Timestamp Converter](screenshots/timestamp_converter.png)
 
 ---
 
